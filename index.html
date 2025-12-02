@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vibe Palette</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <span class="brand-name">Vibe Palette</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#random">Random</a>
+        <a href="#single">Single Color</a>
+        <a href="#batch">Batch Harmony</a>
+      </nav>
+    </header>
+
+    <main class="app">
+      <section class="hero">
+        <h1>Explore curated color vibes</h1>
+        <p>Generate palettes, match your own colors, and discover combinations that feel intentional.</p>
+      </section>
+
+      <!-- Random palette section -->
+      <section id="random" class="panel">
+        <div class="panel-header">
+          <h2>Random Palettes</h2>
+          <p class="hint">Generate fresh palettes with different vibes like pastel, retro, neon, earth, skin tones, UI neutrals, and more.</p>
+        </div>
+        <div class="panel-controls">
+          <button id="randomBtn">Generate Random Palettes</button>
+        </div>
+        <div class="panel-subactions">
+          <button id="saveRandomBtn" disabled>Save These Palettes</button>
+        </div>
+        <div id="randomResult" class="palette-grid"></div>
+      </section>
+
+      <!-- Single color section -->
+      <section id="single" class="panel">
+        <div class="panel-header">
+          <h2>Single Color Suggestions</h2>
+          <p class="hint">Enter one HEX color and get 6 palette options that include your color and matching tones.</p>
+        </div>
+        <div class="panel-controls">
+          <label for="singleHex" class="field-label">HEX color</label>
+          <div class="input-row">
+            <input id="singleHex" type="text" placeholder="#4A90E2" maxlength="7" />
+            <button id="singleBtn">Suggest Palettes</button>
+          </div>
+        </div>
+        <div class="panel-subactions">
+          <button id="saveSingleBtn" disabled>Save These Palettes</button>
+        </div>
+        <div id="singleResult" class="palette-grid"></div>
+      </section>
+
+      <!-- Batch color section -->
+      <section id="batch" class="panel">
+        <div class="panel-header">
+          <h2>Batch Color Harmony</h2>
+          <p class="hint">Paste multiple HEX colors. The tool will pick combinations that are most likely to work well together.</p>
+        </div>
+        <div class="panel-controls">
+          <label for="batchHex" class="field-label">HEX list (one per line)</label>
+          <textarea id="batchHex" rows="6" placeholder="#4A90E2
+#FF5733
+#2ECC71
+#F1C40F
+#9B59B6"></textarea>
+          <div class="input-row">
+            <button id="batchBtn">Find Matching Combinations</button>
+          </div>
+        </div>
+        <div class="panel-subactions">
+          <button id="saveBatchBtn" disabled>Save These Palettes</button>
+        </div>
+        <div id="batchResult" class="palette-grid"></div>
+      </section>
+
+      <!-- Saved palettes section -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Saved Palettes</h2>
+          <p class="hint">Palettes you saved on this device.</p>
+        </div>
+        <div class="panel-subactions saved-actions">
+          <button id="clearSavedBtn">Clear All Saved</button>
+        </div>
+        <div id="savedResult" class="palette-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built for designers who care about vibes ✨</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
